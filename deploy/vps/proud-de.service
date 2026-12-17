@@ -1,0 +1,20 @@
+[Unit]
+Description=proud.de origin server (Node)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/proud-de/repo
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=PROUD_PUBLIC_DOMAIN=proud.xn--wp9h.tk
+ExecStart=/usr/bin/node src/serve.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
