@@ -2,6 +2,16 @@
 
 Neueste zuerst. Jede Zeile nennt den Commit (8 Zeichen) und die Wirkung.
 
+## 2026-12-16 — Hosting auf eigenen VPS umgezogen
+
+- Produktion läuft als systemd Node-Origin (`src/serve.mjs`, Port 8787) hinter Caddy mit automatischem TLS.
+  Cloudflare Workers/Pages/R2 dieses Kontos wurden gelöscht; die Magazin-PDFs werden aus Git LFS
+  (`data/input/pdfs/`) serviert und ersetzen den gelöschten R2-Bucket `proud-preview-pdfs`
+  (alle 33 Objekte vorher byte-identisch in LFS verifiziert).
+- `deploy/vps/` mit exakter systemd-Unit, Caddyfile-Snippet und Update-Runbook ergänzt.
+- Die Emoji-Domain 🤔.tk bleibt auf Cloudflare und leitet auf `https://emin.de/` weiter;
+  `proud.xn--wp9h.tk` ist ein DNS-only CNAME auf den VPS.
+
 ## 2026-10-14 — [RELEASE] v0.1.1 — hermes-agent for emino
 
 - Stand `main` HEAD `c9d23b27`: Archiv-Engine (OCR-Ingest, Site-Build, CLI, MCP stdio, lokaler HTTP-Server, Cloudflare Worker) plus committeter Export von Ausgabe 01 (65 Artikelordner), live auf GitHub Pages.

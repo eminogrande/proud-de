@@ -1,5 +1,10 @@
 # proud.de archive engine
 
+> **Hosting seit 2026-12-16: eigener VPS (Caddy + systemd Node-Origin), nicht mehr Cloudflare.**
+> Cloudflare Workers/Pages/R2 dieses Kontos wurden gelöscht. Die PDFs kommen aus Git LFS
+> (`data/input/pdfs/`), nicht mehr aus R2. Siehe [`deploy/vps/README.md`](deploy/vps/README.md).
+> GitHub Pages bleibt als zusätzlicher statischer Export bestehen.
+
 Digitales Archiv des Magazins proud (Berlin, 2009-2014): Magazin-PDFs werden lokal per OCR in Artikel zerlegt.
 Derselbe Bestand erscheint als HTML, Markdown, JSON, `llms.txt`, CLI und MCP-Server.
 Für Leser, Suchmaschinen und AI-Agents.
